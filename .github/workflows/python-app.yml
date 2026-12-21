@@ -28,6 +28,16 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      # Step 4: Run tests
+      # Step 4: Lint and check formatting
+      - name: Lint with ruff
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      # Step 5: Type check
+      - name: Type check with mypy
+        run: uv run mypy src
+
+      # Step 6: Run tests
       - name: Run tests
         run: uv run pytest
