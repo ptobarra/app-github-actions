@@ -1,7 +1,7 @@
 [project]
 name = "app-github-actions"
 version = "0.1.0"
-description = "Add your description here"
+description = "CI foundation for an ML pipeline: reproducible uv environment, src-layout package and pytest suite run by GitHub Actions"
 readme = "README.md"
 authors = [
     { name = "ptobarra", email = "12190195+ptobarra@users.noreply.github.com" }
