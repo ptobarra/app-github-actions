@@ -40,4 +40,12 @@ jobs:
 
       # Step 6: Run tests with coverage (fails below the minimum in pyproject.toml)
       - name: Run tests with coverage
-        run: uv run pytest --cov
+        run: uv run pytest --cov --cov-report=term-missing --cov-report=xml
+
+      # Step 7: Upload the coverage report to Codecov
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml
+          fail_ci_if_error: true
