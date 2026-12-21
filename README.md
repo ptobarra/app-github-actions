@@ -24,6 +24,7 @@ The application code is deliberately simple (two arithmetic functions), so the p
 | Packaging and environments | [uv](https://docs.astral.sh/uv/) (`uv_build` backend) |
 | Testing | pytest |
 | CI | GitHub Actions |
+| Linting and type checking | ruff, mypy |
 
 ## Project structure
 
@@ -69,7 +70,10 @@ uv run app-github-actions   # run the entry point
 
 Planned extensions toward a full ML pipeline:
 
-- Add linting and type checking (ruff, mypy) as CI steps.
 - Report test coverage in CI.
 - Add a data processing and model training step, with tests for data validation and model output.
 - Build and publish a Docker image from CI.
+
+## What this project demonstrates
+
+- **Static analysis in CI.** ruff (linting and formatting) and mypy in strict mode run before the tests, so style issues and type errors fail the build within seconds.
