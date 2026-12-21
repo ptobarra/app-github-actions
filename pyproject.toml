@@ -1,7 +1,7 @@
 [project]
 name = "app-github-actions"
 version = "0.1.0"
-description = "CI foundation for an ML pipeline: reproducible uv environment, src-layout package and pytest suite run by GitHub Actions"
+description = "CI foundation for an ML pipeline: Python 3.12 packaged with uv (locked deps, src layout) and GitHub Actions running ruff, strict mypy and pytest with a 90% coverage gate reported to Codecov on every push and pull request."
 readme = "README.md"
 authors = [
     { name = "ptobarra", email = "12190195+ptobarra@users.noreply.github.com" }
