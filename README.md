@@ -1,6 +1,7 @@
 # app-github-actions
 
 [![Python CI](https://github.com/ptobarra/app-github-actions/actions/workflows/python-app.yml/badge.svg)](https://github.com/ptobarra/app-github-actions/actions/workflows/python-app.yml)
+[![codecov](https://codecov.io/gh/ptobarra/app-github-actions/graph/badge.svg?token=E70FQGVR18)](https://codecov.io/gh/ptobarra/app-github-actions)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![uv](https://img.shields.io/badge/packaging-uv-purple)
 
@@ -16,7 +17,7 @@ The application code is deliberately simple (two arithmetic functions), so the p
 - **Runtime and development dependencies kept apart.** Test and quality tools (pytest, pytest-cov, ruff, mypy) are in a `dev` dependency group, so they are not installed with the package.
 - **Automated testing on every change.** A GitHub Actions workflow runs the test suite on every push and pull request to `main`, with dependency caching for faster runs.
 - **Static analysis in CI.** ruff (linting and formatting) and mypy in strict mode run before the tests, so style issues and type errors fail the build within seconds.
-- **Enforced test coverage.** pytest-cov measures line and branch coverage on every run, and CI fails if it drops below 90%.
+- **Enforced test coverage.** pytest-cov measures line and branch coverage on every run, CI fails if it drops below 90%, and results are reported to Codecov.
 
 ## Tech stack
 
@@ -24,7 +25,7 @@ The application code is deliberately simple (two arithmetic functions), so the p
 |---|---|
 | Language | Python 3.12 |
 | Packaging and environments | [uv](https://docs.astral.sh/uv/) (`uv_build` backend) |
-| Testing | pytest, pytest-cov |
+| Testing | pytest, pytest-cov, Codecov |
 | CI | GitHub Actions |
 | Linting and type checking | ruff, mypy |
 
@@ -55,6 +56,7 @@ app-github-actions/
 4. **Lint and check formatting** with `uv run ruff check .` and `uv run ruff format --check .`.
 5. **Type check** with `uv run mypy src` (strict mode).
 6. **Run the tests with coverage** with `uv run pytest --cov`, which fails below 90% coverage.
+7. **Upload coverage** to Codecov, which tracks it over time and reports changes on each pull request.
 
 A lint error, type error, failing test, coverage drop or outdated lockfile fails the job and marks the commit or pull request as failed.
 
