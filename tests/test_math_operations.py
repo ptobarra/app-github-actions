@@ -1,4 +1,4 @@
-from src.app_github_actions.math_operations import add, sub
+from app_github_actions.math_operations import add, sub
 
 
 def test_add():
